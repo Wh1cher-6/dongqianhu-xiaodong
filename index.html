@@ -1549,7 +1549,8 @@ body.tour-on{overflow:auto}
 .det-archive-head h2{font-family:var(--serif);font-size:20px;font-weight:500}
 .det-archive-head span{font-family:var(--mono);font-size:8.5px;color:var(--muted)}
 .det-archive-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.da-card{border:1px solid var(--line);border-radius:3px;padding:11px 11px 12px;background:var(--card)}
+.da-card{border:1px solid var(--line);border-radius:3px;padding:11px 11px 12px;background:var(--card);width:100%;text-align:left;cursor:pointer;transition:border-color .18s,transform .18s}
+.da-card:hover{border-color:var(--clay);transform:translateY(-2px)}
 .da-no{font-family:var(--mono);font-size:8.5px;color:var(--clay)}
 .da-card h3{font-family:var(--serif);font-size:14px;font-weight:500;margin-top:2px}
 .da-card > span{display:block;font-size:9px;color:var(--muted);margin-top:1px}
@@ -2186,7 +2187,7 @@ body.tour-on{overflow:auto}
           </div>
           <div class="det-canvas" id="detCanvas">
             <svg id="detSvg" viewBox="96 132 96 352" preserveAspectRatio="xMidYMid meet" role="img" aria-label="一尊未标明身份的石像">
-              <g transform="translate(60,95)">
+              <g id="detWenchen" transform="translate(60,95)">
                 <rect x="-52" y="373" width="182" height="14" rx="3" fill="#11130f" stroke="#4c4738"/>
                 <path d="M80 118 C70 122 66 135 64 149 L47 338 Q46 355 62 361 L99 361 Q115 355 114 338 L96 149 C94 135 90 122 80 118Z" fill="url(#stoneG)" stroke="#655f50" stroke-width="2"/>
                 <path d="M64 150 Q50 190 63 226 L78 222" fill="none" stroke="#655f50" stroke-width="7" stroke-linecap="round"/>
@@ -2224,6 +2225,53 @@ body.tour-on{overflow:auto}
                 <circle cx="150" cy="236" r="7" fill="#c9c0ad"/>
                 <path d="M56 278 L44 300 M124 278 L136 300" stroke="#5e5849" stroke-width="2"/>
               </g>
+<g id="detHorse" style="display:none" transform="translate(392,175)">
+              <rect x="8" y="292" width="270" height="17" rx="3" fill="#11130f" stroke="#4c4738"/>
+              <path d="M56 166 Q78 136 145 138 Q214 140 238 178 L232 226 Q190 248 120 244 Q66 238 54 206Z" fill="url(#stoneG)" stroke="#5f594a" stroke-width="2"/>
+              <path d="M56 170 Q38 154 31 124 Q28 104 43 96 Q59 91 68 110 L72 145 Q65 160 60 180Z" fill="url(#stoneG)" stroke="#5f594a" stroke-width="2"/>
+              <path d="M43 96 Q35 82 45 76 Q54 72 58 86" fill="url(#stoneD)" stroke="#5f594a"/>
+              <path d="M45 92 Q37 82 44 74" fill="none" stroke="#5f594a" stroke-width="2"/>
+              <path d="M35 118 Q55 108 67 118" fill="none" stroke="#5f594a" stroke-width="2"/>
+              <path d="M40 126 Q50 132 62 126" fill="none" stroke="#5f594a" stroke-width="1.5"/>
+              <circle cx="49" cy="116" r="2.2" fill="#3f3b31"/>
+              <path d="M72 145 Q92 118 128 122 Q150 126 156 146" fill="none" stroke="#7d7563" stroke-width="2" opacity=".7"/>
+              <path d="M66 112 Q72 94 86 92 Q98 92 104 102" fill="none" stroke="#5f594a" stroke-width="7" stroke-linecap="round"/>
+              <path d="M232 196 Q256 188 264 208 Q268 224 250 232" fill="none" stroke="#7d7563" stroke-width="8" stroke-linecap="round"/>
+              <path d="M88 236 L84 292 M120 240 L118 292 M180 240 L182 292 M214 232 L216 292" stroke="#5f594a" stroke-width="13" stroke-linecap="round"/>
+              <path d="M76 292 L94 292 M110 292 L128 292 M172 292 L190 292 M206 292 L224 292" stroke="#8d8575" stroke-width="7" stroke-linecap="round"/>
+              <path d="M132 148 Q158 138 190 144 L196 196 Q166 208 136 198Z" fill="url(#stoneD)" stroke="#5f594a" stroke-width="2"/>
+              <path d="M138 154 Q162 148 188 152 M136 176 Q164 186 194 178" fill="none" stroke="#c3b9a5" stroke-width="1.2" opacity=".8"/>
+              <path d="M142 198 L142 226 M186 198 L186 226" stroke="#5f594a" stroke-width="3"/>
+              <path d="M68 148 Q72 168 64 186" fill="none" stroke="#5f594a" stroke-width="2" opacity=".6"/>
+              <path d="M78 214 Q120 226 176 218" fill="none" stroke="#7d7563" stroke-width="1.2" opacity=".7"/>
+            </g>
+<g id="detTiger" style="display:none" transform="translate(678,288)">
+              <rect x="7" y="180" width="150" height="15" rx="3" fill="#11130f" stroke="#4c4738"/>
+              <path d="M42 138 Q55 96 100 94 Q142 94 150 132 L146 162 Q112 178 72 168 L44 154Z" fill="url(#stoneG)" stroke="#5f594a" stroke-width="2"/>
+              <path d="M44 140 Q28 128 27 106 Q26 88 43 82 Q60 78 68 94 L70 122 Q60 136 50 148Z" fill="url(#stoneG)" stroke="#5f594a" stroke-width="2"/>
+              <path d="M38 84 Q34 70 45 68 Q54 68 55 80" fill="url(#stoneD)" stroke="#5f594a"/>
+              <path d="M58 82 Q62 68 73 72 Q80 76 76 88" fill="url(#stoneD)" stroke="#5f594a"/>
+              <path d="M35 110 Q48 104 58 112" fill="none" stroke="#5f594a" stroke-width="1.5"/>
+              <path d="M36 122 Q48 128 58 120" fill="none" stroke="#5f594a" stroke-width="1.5"/>
+              <circle cx="45" cy="105" r="2.1" fill="#3f3b31"/>
+              <path d="M50 128 L62 126" stroke="#c3b9a5" stroke-width="2"/>
+              <path d="M56 160 L54 180 M96 166 L98 180 M128 158 L132 180" stroke="#5f594a" stroke-width="11" stroke-linecap="round"/>
+              <path d="M142 138 Q164 132 168 150 Q170 164 154 168" fill="none" stroke="#7d7563" stroke-width="7" stroke-linecap="round"/>
+              <path d="M76 108 L82 122 M102 104 L106 120 M126 110 L128 124 M72 140 L78 150 M112 142 L118 152" stroke="#6c6656" stroke-width="2" opacity=".8"/>
+            </g>
+<g id="detSheep" style="display:none" transform="translate(832,312)">
+              <rect x="5" y="158" width="126" height="14" rx="3" fill="#11130f" stroke="#4c4738"/>
+              <path d="M42 96 Q56 60 94 58 Q132 60 142 98 L138 132 Q100 148 54 134Z" fill="url(#stoneG)" stroke="#5f594a" stroke-width="2"/>
+              <path d="M48 100 Q32 90 30 72 Q30 58 44 56 Q58 56 62 72 L64 92 Q58 100 54 110Z" fill="url(#stoneG)" stroke="#5f594a" stroke-width="2"/>
+              <path d="M42 64 Q36 52 46 46 Q58 42 64 52 Q68 60 60 66" fill="none" stroke="#b9b09d" stroke-width="5" stroke-linecap="round"/>
+              <path d="M58 58 Q64 46 76 50 Q84 54 80 64" fill="none" stroke="#b9b09d" stroke-width="5" stroke-linecap="round"/>
+              <path d="M34 80 Q46 76 54 82" fill="none" stroke="#5f594a" stroke-width="1.5"/>
+              <circle cx="44" cy="76" r="2" fill="#3f3b31"/>
+              <path d="M38 94 Q44 98 50 94" fill="none" stroke="#5f594a" stroke-width="1.3"/>
+              <path d="M56 134 L52 158 M92 138 L94 158 M118 130 L122 158" stroke="#5f594a" stroke-width="10" stroke-linecap="round"/>
+              <path d="M64 86 Q86 74 112 82" fill="none" stroke="#7d7563" stroke-width="1.2" opacity=".8"/>
+              <path d="M68 112 Q94 122 126 112" fill="none" stroke="#7d7563" stroke-width="1.2" opacity=".7"/>
+            </g>
               <g id="detSpots"></g>
             </svg>
             <div class="det-hint" id="detHint"></div>
@@ -5522,7 +5570,10 @@ window.DQH_DATA = (function () {
     if (view === "chat" && window.DQH_CHAT) window.DQH_CHAT.scroll();
     if (view === "transport") renderTransport();
     if (view === "culture") renderCulture();
-    if (view === "stone") renderStone();
+    if (view === "stone") {
+      renderStone();
+      if (window.DQH_DET) DQH_DET.enter();
+    }
     if (view === "me" && window.DQH_AUTH) DQH_AUTH.render();
     /* 轮播图按需加载：只有真正进到这一页才解码大图 */
     var host = $("#view-" + view);
@@ -5799,43 +5850,129 @@ window.DQH_DATA = (function () {
 </script>
   <script>
 /* ===========================================================
-   南宋墓道探案 · 观察 → 判断 → 解释 → 对比
-   复用石刻场景的矢量石像；图为示意，依据来自公开文保资料。
+   南宋墓道探案 · 每局随机一尊石像
+   观察 → 判断 → 解释 →（文臣/武将可对比）→ 下一个 / 重新开始
+   图为示意，依据来自公开文保资料。
    =========================================================== */
 (function () {
-  var CLUES = {
-    hat: {
-      x: 140, y: 183, r: 15,
-      zh: ["冠帽（幞头）", "头顶戴冠，不是头盔。宋代的冠有固定形制，文官上朝、办公都戴它。"],
-      en: ["Hat (futou)", "A soft official's cap, not a helmet — worn by civil officials at court and in office."]
+  var NAMES = {
+    wenchen: ["文臣", "Civil official"],
+    wujiang: ["武将", "General"],
+    horse: ["石马", "Stone horse"],
+    tiger: ["石虎", "Stone tiger"],
+    sheep: ["石羊", "Stone sheep"]
+  };
+
+  var FIGURES = {
+    wenchen: {
+      gid: "detWenchen", vb: "96 132 96 352", compare: true,
+      question: ["这尊石像没有写名字。点三处线索，看看能发现什么。",
+        "This figure has no name plate. Tap three clues and see what you find."],
+      clues: [
+        { k: "hat", x: 140, y: 183, r: 15, zh: ["冠帽（幞头）", "头顶戴冠，不是头盔。"], en: ["Hat (futou)", "A soft official's cap, not a helmet."] },
+        { k: "tablet", x: 140, y: 326, r: 13, zh: ["笏板", "双手在胸前执笏，武将不会执笏。"], en: ["Hu tablet", "Held at the chest — a general would not carry one."] },
+        { k: "sleeve", x: 163, y: 283, r: 14, zh: ["衣袖", "宽袖长袍，没有甲片和护肩。"], en: ["Sleeve", "Wide sleeves and a robe, no armour plates."] }
+      ],
+      options: ["wenchen", "wujiang", "horse"],
+      explain: ["冠不是盔、手板不是剑、衣袖上没有甲片——三处都指向文官。这尊是<b>文臣</b>，站在墓道里替墓主人保持朝仪。",
+        "A cap rather than a helmet, a tablet rather than a sword, sleeves without armour — all point to a civil official, keeping court order at the tomb avenue."],
+      visible: ["冠帽、笏板、宽袖长袍，无甲胄；与武将成对出现。", "Cap, tablet, robe, no armour; paired with a general."],
+      ask: "为什么看冠帽和笏板就能判断这尊石像是文臣而不是武将？"
     },
-    tablet: {
-      x: 140, y: 326, r: 13,
-      zh: ["笏板", "双手在胸前执笏。笏是官员朝见时拿的手板，用来记事、行礼——武将不会执笏。"],
-      en: ["Hu tablet", "Held upright at the chest: the tablet officials carried when received by the emperor. A general would not hold one."]
+    wujiang: {
+      gid: "detGeneral", vb: "258 120 140 372", compare: true,
+      question: ["这尊石像没有写名字。点三处线索，看看能发现什么。",
+        "This figure has no name plate. Tap three clues and see what you find."],
+      clues: [
+        { k: "helmet", x: 318, y: 196, r: 15, zh: ["盔与缨", "头顶戴盔，盔顶还有缨，不是文官的冠。"], en: ["Helmet and crest", "A helmet with a crest, not a scholar's cap."] },
+        { k: "armor", x: 319, y: 296, r: 16, zh: ["甲胄", "肩有护甲、胸有甲片，文臣穿的是长袍。"], en: ["Armour", "Shoulder guards and plates; scholars wore robes."] },
+        { k: "sword", x: 378, y: 350, r: 13, zh: ["按剑", "右手按剑，剑鞘垂地，是守卫的姿态。"], en: ["Hand on sword", "Right hand on the hilt, scabbard to the ground."] }
+      ],
+      options: ["wujiang", "wenchen", "tiger"],
+      explain: ["盔缨、甲片、按剑——三处都指向武职。这尊是<b>武将</b>，用军功和守卫的姿态替墓主人站岗。",
+        "Crest, armour plates, hand on the sword — all point to a military role. This is the general, standing guard for the tomb."],
+      visible: ["戴盔、盔顶有缨，着甲、有护肩，右手按剑、剑鞘垂地。", "Helmet with crest, armour with shoulder guards, hand resting on a sword."],
+      ask: "为什么看头盔和甲胄就能判断这尊石像是武将？"
     },
-    sleeve: {
-      x: 163, y: 283, r: 14,
-      zh: ["衣袖与衣纹", "宽袖、垂顺的长袍，衣纹是简洁的竖线，没有甲片和护肩。"],
-      en: ["Sleeve and drapery", "Wide sleeves and a hanging robe with vertical folds — no armour plates or shoulder guards."]
+    horse: {
+      gid: "detHorse", vb: "388 238 296 258", compare: false,
+      question: ["这尊石像没有写名字。点三处线索，看看是什么动物。",
+        "This stone has no name plate. Tap three clues and work out the animal."],
+      clues: [
+        { k: "saddle", x: 556, y: 351, r: 14, zh: ["鞍与鞯", "马背配鞍、鞯，是出行仪仗的配置。"], en: ["Saddle", "A saddle and pad — gear for a procession."] },
+        { k: "head", x: 443, y: 298, r: 15, zh: ["马头与缰绳", "长颈、有缰绳，不是兽类石像。"], en: ["Head and reins", "A long neck with reins."] },
+        { k: "legs", x: 520, y: 442, r: 13, zh: ["四腿与底座", "四腿直立，落在同一石座上。"], en: ["Legs and base", "Four legs standing on one stone base."] }
+      ],
+      options: ["horse", "tiger", "sheep"],
+      explain: ["鞍具、缰绳、四腿立座——这是<b>石马</b>，属墓道仪仗里的“鞍马”，象征墓主人的出行排场。",
+        "Saddle, reins, four legs on a base — this is the stone horse, part of the tomb's processional display."],
+      visible: ["马身配鞍、鞯与缰绳，四腿立于底座。", "Saddle, pad and reins; four legs on a plinth."],
+      ask: "南宋墓道里的石马为什么配鞍和缰绳？"
+    },
+    tiger: {
+      gid: "detTiger", vb: "672 336 180 152", compare: false,
+      question: ["这尊石像没有写名字。点三处线索，看看是什么动物。",
+        "This stone has no name plate. Tap three clues and work out the animal."],
+      clues: [
+        { k: "head", x: 727, y: 403, r: 14, zh: ["头部与齿", "宽头、张口露齿。"], en: ["Head and teeth", "A broad head with the mouth open."] },
+        { k: "body", x: 774, y: 424, r: 15, zh: ["蹲伏的身躯", "伏地、前高后低，不是站立的马。"], en: ["Crouching body", "Low to the ground, not a standing horse."] },
+        { k: "paw", x: 772, y: 458, r: 12, zh: ["前爪", "前爪抓地，取“守”的姿势。"], en: ["Front paws", "Paws gripping the ground — a guarding pose."] }
+      ],
+      options: ["tiger", "sheep", "horse"],
+      explain: ["蹲伏、露齿、前爪抓地——这是<b>石虎</b>，墓前镇墓辟邪，和温顺的石羊一刚一柔。",
+        "Crouching, teeth bared, paws gripping — the stone tiger, guarding the tomb; stern where the sheep is gentle."],
+      visible: ["蹲伏、昂首、张口露齿，前爪着地。", "Crouching, head up, mouth open, paws down."],
+      ask: "石虎在墓道里是做什么用的？"
+    },
+    sheep: {
+      gid: "detSheep", vb: "826 348 156 140", compare: false,
+      question: ["这尊石像没有写名字。点三处线索，看看是什么动物。",
+        "This stone has no name plate. Tap three clues and work out the animal."],
+      clues: [
+        { k: "horn", x: 887, y: 366, r: 13, zh: ["双角", "角向后弯，盘在头侧。"], en: ["Horns", "Two horns curving back."] },
+        { k: "body", x: 924, y: 415, r: 15, zh: ["跪卧的身躯", "四腿收在身下，是跪卧而不是站立。"], en: ["Kneeling body", "Legs folded under — kneeling, not standing."] },
+        { k: "legs", x: 919, y: 456, r: 12, zh: ["前腿", "前腿屈着，取“跪乳”之意。"], en: ["Front legs", "Folded front legs — the 'kneeling lamb' motif."] }
+      ],
+      options: ["sheep", "tiger", "horse"],
+      explain: ["跪卧、双角后伏——“羊”通“祥”，跪乳又被附会为孝义，所以它常和石虎、石马并列在墓前。",
+        "Kneeling with horns swept back: 'sheep' sounds like 'auspicious', and the kneeling pose was read as filial piety."],
+      visible: ["跪卧、双角向后，体量较小。", "Kneeling, horns back, smaller than the horse."],
+      ask: "石羊为什么是跪着的？"
     }
   };
 
-  var st = { stage: 0, found: [], wrong: 0, compared: false };
+  var COMMON = {
+    confirm: ["东钱湖石刻 2001 年列入第五批全国重点文物保护单位，2013 年扩充为东钱湖墓葬群；史渐墓道石刻始建于南宋绍熙五年（1195）。",
+      "The Dongqian Lake carvings entered the 5th national heritage list in 2001 (expanded 2013); the Shi Jian avenue dates to 1195."],
+    unknown: ["单尊石像的工匠与确切凿刻年份没有可靠记录；不同墓道的石像组合与排列略有差异。",
+      "The individual carver and exact year are unrecorded; arrangements vary between avenues."],
+    source: ["出处：维基百科「东钱湖墓葬群」「南宋石刻公园」条目；现场展陈。",
+      "Sources: Wikipedia entries on the Dongqian Lake tombs and the Southern Song Stone Sculpture Park."]
+  };
+
+  var KEYS = ["wenchen", "wujiang", "horse", "tiger", "sheep"];
+  var st = { cur: "wenchen", stage: 0, found: [], wrong: 0 };
   var $ = function (s) { return document.querySelector(s); };
   function isEN() { return window.DQH_I18N && DQH_I18N.isEN(); }
-  function L(zh, en) { return isEN() ? en : zh; }
+  function Z(pair) { return isEN() ? pair[1] : pair[0]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function fig() { return FIGURES[st.cur]; }
 
-  var SVG_ONE = "96 132 96 352";
-  var SVG_BOTH = "96 118 306 376";
+  function showFigure() {
+    KEYS.forEach(function (k) {
+      var g = document.getElementById(FIGURES[k].gid);
+      if (g) g.style.display = (k === st.cur) ? "" : "none";
+    });
+    var svg = $("#detSvg");
+    if (svg) svg.setAttribute("viewBox", fig().vb);
+  }
 
   function spots() {
     var g = $("#detSpots");
     if (!g) return;
-    g.innerHTML = Object.keys(CLUES).map(function (k) {
-      var c = CLUES[k];
-      return '<g class="det-spot" data-clue="' + k + '" tabindex="0" role="button" aria-label="' + esc(c[isEN() ? "en" : "zh"][0]) + '">' +
+    g.style.display = "";
+    g.innerHTML = fig().clues.map(function (c) {
+      return '<g class="det-spot" data-clue="' + c.k + '" tabindex="0" role="button" aria-label="' + esc(Z(c.zh ? [c.zh[0], c.en[0]] : ["", ""])) + '">' +
         '<circle class="ds-pulse" cx="' + c.x + '" cy="' + c.y + '" r="' + (c.r + 7) + '"/>' +
         '<circle class="ds-dot" cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '"/>' +
         '<text class="ds-q" x="' + c.x + '" y="' + (c.y + 5) + '">?</text></g>';
@@ -5849,24 +5986,24 @@ window.DQH_DATA = (function () {
 
   function find(key, node) {
     if (st.stage !== 0 || st.found.indexOf(key) > -1) return;
-    var c = CLUES[key];
+    var c = fig().clues.filter(function (x) { return x.k === key; })[0];
+    if (!c) return;
     st.found.push(key);
     node.classList.add("done");
     var chip = document.createElement("div");
     chip.className = "det-clue";
-    chip.innerHTML = "<b>" + esc(c[isEN() ? "en" : "zh"][0]) + "</b><span>" + esc(c[isEN() ? "en" : "zh"][1]) + "</span>";
+    chip.innerHTML = "<b>" + esc(Z([c.zh[0], c.en[0]])) + "</b><span>" + esc(Z([c.zh[1], c.en[1]])) + "</span>";
     $("#detClues").appendChild(chip);
-    $("#detHint").textContent = L(
-      "已找到 " + st.found.length + " 条线索" + (st.found.length >= 2 ? " · 可以下判断了" : " · 再找一条"),
-      st.found.length + " clue(s)" + (st.found.length >= 2 ? " — time to decide" : " — find one more")
-    );
+    $("#detHint").textContent = isEN()
+      ? st.found.length + " clue(s)" + (st.found.length >= 2 ? " — time to decide" : " — find one more")
+      : "已找到 " + st.found.length + " 条线索" + (st.found.length >= 2 ? " · 可以下判断了" : " · 再找一条");
     if (st.found.length >= 2 && st.stage === 0) {
       setTimeout(function () { st.stage = 1; render(); }, 520);
     }
-    if (window.DQH_APP) DQH_APP.toast(c[isEN() ? "en" : "zh"][0]);
+    if (window.DQH_APP) DQH_APP.toast(Z([c.zh[0], c.en[0]]));
   }
 
-  function stageBadge() {
+  function badge() {
     var names = isEN() ? ["Observe", "Decide", "Explain", "Compare"] : ["观察", "判断", "解释", "对比"];
     $("#detBadge").textContent = names[st.stage];
     $("#detStepNo").textContent = "0" + (st.stage + 1);
@@ -5875,34 +6012,41 @@ window.DQH_DATA = (function () {
 
   function render() {
     if (!$("#detBody")) return;
-    stageBadge();
+    badge();
     var q = $("#detQuestion");
     var body = $("#detBody");
+    var f = fig();
 
     if (st.stage === 0) {
-      q.textContent = L("这尊石像没有写名字。你能从哪里看出他不是武将？点石像上的三个问号。",
-        "This figure has no name plate. Where can you tell he is not a general? Tap the three question marks.");
+      q.textContent = Z(f.question);
       body.innerHTML =
-        '<p class="det-lead">' + L("先只观察，不做判断。每点一次，就多一条线索。", "Observe first, decide later. Each tap gives you one clue.") + '</p>' +
+        '<p class="det-lead">' + (isEN()
+          ? "Observe first, decide later. Each tap gives you one clue."
+          : "先只观察，不做判断。每点一次，就多一条线索。") + '</p>' +
         '<ul class="det-steps">' +
-        '<li class="on"><b>01</b>' + L("找线索：冠帽、手板、衣袖", "Look for clues: hat, tablet, sleeve") + '</li>' +
-        '<li><b>02</b>' + L("判断：他是谁", "Decide who he is") + '</li>' +
-        '<li><b>03</b>' + L("听小东用你的线索解释", "Hear Xiao Dong explain with your clues") + '</li>' +
-        '</ul>';
+        '<li class="on"><b>01</b>' + (isEN() ? "Find clues on the stone" : "在石像上找三处线索") + '</li>' +
+        '<li><b>02</b>' + (isEN() ? "Decide who or what it is" : "判断它是谁") + '</li>' +
+        '<li><b>03</b>' + (isEN() ? "Hear Xiao Dong explain with your clues" : "听小东用你的线索解释") + '</li>' +
+        '</ul>' +
+        '<p class="det-lead" style="margin-top:10px;font-size:10.5px">' +
+        (isEN() ? "This round: " : "本轮随机：") + '?' + (isEN() ? "" : " 号石像（共 5 尊）") + '</p>';
       return;
     }
 
     if (st.stage === 1) {
-      q.textContent = L("凭刚才找到的线索，你觉得这尊石像是什么身份？", "Based on the clues, who is this figure?");
-      var opts = isEN()
-        ? [["wenchen", "A civil official"], ["wujiang", "A general"], ["horse", "A stone horse"]]
-        : [["wenchen", "文臣"], ["wujiang", "武将"], ["horse", "石马"]];
+      q.textContent = isEN() ? "Based on the clues, what is this?" : "凭刚才找到的线索，你觉得这是什么？";
+      var order = f.options.slice();
+      for (var i = order.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+      }
+      var opts = order.map(function (id) {
+        return '<button type="button" class="det-opt" data-opt="' + id + '">' + Z(NAMES[id]) + '</button>';
+      }).join("");
       body.innerHTML =
-        '<p class="det-lead">' + L("选一个。选错也能改，我会告诉你为什么。", "Pick one — you can change your mind.") + '</p>' +
-        '<div class="det-opts">' + opts.map(function (o) {
-          return '<button type="button" class="det-opt" data-opt="' + o[0] + '">' + o[1] + '</button>';
-        }).join("") + '</div>' +
-        (st.wrong ? '<p class="det-warn">' + L("再看一眼手：他手里拿的是一块板，不是剑。", "Look at the hands again: a tablet, not a sword.") + '</p>' : "");
+        '<p class="det-lead">' + (isEN() ? "Pick one — a wrong pick just gives a hint." : "选一个。选错不判负，只给提示。") + '</p>' +
+        '<div class="det-opts">' + opts + '</div>' +
+        (st.wrong ? '<p class="det-warn">' + Z([f.clues[0].zh[1], f.clues[0].en[1]]) + '</p>' : "");
       Array.prototype.forEach.call(body.querySelectorAll(".det-opt"), function (b) {
         b.addEventListener("click", function () { judge(b.dataset.opt, b); });
       });
@@ -5910,37 +6054,41 @@ window.DQH_DATA = (function () {
     }
 
     if (st.stage === 2) {
-      q.textContent = L("小东：用你找到的线索，我们来对一遍。", "Xiao Dong: let's check your clues against the figure.");
-      var named = st.found.map(function (k) { return CLUES[k][isEN() ? "en" : "zh"][0]; });
+      q.textContent = isEN() ? "Xiao Dong: let's check your clues." : "小东：用你找到的线索，我们来对一遍。";
+      var named = st.found.map(function (k) {
+        var c = f.clues.filter(function (x) { return x.k === k; })[0];
+        return Z([c.zh[0], c.en[0]]);
+      });
       body.innerHTML =
         '<div class="det-say">' +
         '<div class="det-say-avatar"><svg class="mascot"><use href="#mascot"/></svg></div>' +
         '<div class="det-say-text">' +
-        '<p>' + L("你找到的是" + named.join("、") + "。", "You found: " + named.join(", ") + ".") + '</p>' +
-        '<p>' + L("冠不是盔、手板不是剑、衣袖上没有甲片——三处都指向文官。这尊石像就是<b>文臣</b>，站在墓道里替墓主人保持朝仪。",
-          "A cap rather than a helmet, a tablet rather than a sword, sleeves without armour — all three point to a civil official. This is the <b>scholar-official</b>, keeping court order at the tomb avenue.") + '</p>' +
+        '<p>' + (isEN() ? "You found: " + named.join(", ") + "." : "你找到的是" + named.join("、") + "。") + '</p>' +
+        '<p>' + Z(f.explain) + '</p>' +
         '</div></div>' +
         '<div class="det-evidence">' +
-        '<div class="de-head"><svg class="icon"><use href="#i-book"/></svg>' + L("依据卡 · 这判断站得住吗", "Evidence card · does this hold up") + '</div>' +
-        '<div class="de-row"><span>' + L("现场可见", "Visible here") + '</span><p>' + L("冠帽、笏板、宽袖长袍，无甲胄；与同墓道武将石像成对出现。", "Cap, tablet, wide-sleeved robe, no armour; paired with a general in the same avenue.") + '</p></div>' +
-        '<div class="de-row"><span>' + L("资料能确认", "What sources confirm") + '</span><p>' + L("史渐墓道石刻始建于南宋绍熙五年（1195），东钱湖石刻 2001 年列入第五批全国重点文保，2013 年扩充为东钱湖墓葬群。", "The Shi Jian tomb avenue dates to 1195 (Southern Song); the Dongqian Lake carvings entered the 5th national heritage list in 2001, expanded in 2013.") + '</p></div>' +
-        '<div class="de-row"><span>' + L("还不能确认", "Still uncertain") + '</span><p>' + L("单尊石像的具体工匠与凿刻年份没有可靠记录；同批石像的排列在不同墓道略有差异。", "The individual carver and exact carving year are unrecorded; arrangements vary between tomb avenues.") + '</p></div>' +
-        '<div class="de-src">' + L("出处：维基百科「东钱湖墓葬群」「史渐」条目；页面内「文化长卷 · 遗存」同源。", "Sources: Wikipedia entries on the Dongqian Lake tombs and Shi Jian; same as Culture → Relics.") + '</div>' +
+        '<div class="de-head"><svg class="icon"><use href="#i-book"/></svg>' + (isEN() ? "Evidence card" : "依据卡 · 这判断站得住吗") + '</div>' +
+        '<div class="de-row"><span>' + (isEN() ? "Visible here" : "现场可见") + '</span><p>' + Z(f.visible) + '</p></div>' +
+        '<div class="de-row"><span>' + (isEN() ? "Sources confirm" : "资料能确认") + '</span><p>' + Z(COMMON.confirm) + '</p></div>' +
+        '<div class="de-row"><span>' + (isEN() ? "Still uncertain" : "还不能确认") + '</span><p>' + Z(COMMON.unknown) + '</p></div>' +
+        '<div class="de-src">' + Z(COMMON.source) + '</div>' +
         '</div>' +
         '<div class="det-acts">' +
-        '<button class="btn primary" type="button" id="detCompare">' + L("和武将并排看", "Compare with the general") + '</button>' +
-        '<button class="btn ghost" type="button" id="detAsk">' + L("问小东", "Ask Xiao Dong") + '</button>' +
-        '<button class="btn ghost" type="button" id="detMap">' + L("去石刻公园", "Go to the park") + '</button>' +
+        '<button class="btn primary" type="button" id="detNext">' + (isEN() ? "Next (random)" : "下一个（随机）") + '</button>' +
+        '<button class="btn ghost" type="button" id="detAgain">' + (isEN() ? "Restart this one" : "重新开始这一尊") + '</button>' +
+        (f.compare ? '<button class="btn ghost" type="button" id="detCompare">' + (isEN() ? "Compare" : "和另一尊并排看") + '</button>' : '') +
+        '</div>' +
+        '<div class="det-acts" style="margin-top:6px">' +
+        '<button class="btn ghost" type="button" id="detAsk">' + (isEN() ? "Ask Xiao Dong" : "问小东") + '</button>' +
+        '<button class="btn ghost" type="button" id="detMap">' + (isEN() ? "Go to the park" : "去石刻公园") + '</button>' +
         '</div>';
-      $("#detCompare").addEventListener("click", toCompare);
+      $("#detNext").addEventListener("click", next);
+      $("#detAgain").addEventListener("click", restart);
+      if (f.compare && $("#detCompare")) $("#detCompare").addEventListener("click", toCompare);
       $("#detAsk").addEventListener("click", function () {
         if (window.DQH_CHAT) {
           DQH_APP.go("chat");
-          setTimeout(function () {
-            DQH_CHAT.ask(isEN()
-              ? "Why can the tablet and the cap show this stone figure is a civil official rather than a general?"
-              : "为什么看冠帽和笏板就能判断这尊石像是文臣而不是武将？");
-          }, 260);
+          setTimeout(function () { DQH_CHAT.ask(f.ask); }, 260);
         }
       });
       $("#detMap").addEventListener("click", function () {
@@ -5949,59 +6097,85 @@ window.DQH_DATA = (function () {
       return;
     }
 
-    q.textContent = L("并排看：文臣与武将，差在三处。", "Side by side: the scholar and the general differ in three places.");
+    q.textContent = isEN() ? "Side by side: the scholar and the general differ in three places."
+      : "并排看：文臣与武将，差在三处。";
     body.innerHTML =
       '<ul class="det-diff">' +
-      '<li><b>' + L("头", "Head") + '</b><span>' + L("文臣戴冠（幞头）；武将戴盔，盔顶还有缨。", "Scholar: soft cap. General: helmet with a crest.") + '</span></li>' +
-      '<li><b>' + L("手", "Hands") + '</b><span>' + L("文臣双手执笏；武将按剑，剑鞘垂直落地。", "Scholar holds a tablet; the general rests a hand on a sword.") + '</span></li>' +
-      '<li><b>' + L("身", "Body") + '</b><span>' + L("文臣宽袖长袍、衣纹垂顺；武将着甲，有护肩、甲片与绑腿。", "Scholar: wide sleeves, vertical folds. General: armour, shoulder guards, leg wraps.") + '</span></li>' +
+      '<li><b>' + (isEN() ? "Head" : "头") + '</b><span>' + (isEN() ? "Soft cap versus helmet with a crest." : "文臣戴冠；武将戴盔，盔顶还有缨。") + '</span></li>' +
+      '<li><b>' + (isEN() ? "Hands" : "手") + '</b><span>' + (isEN() ? "Tablet held up versus hand on the sword." : "文臣双手执笏；武将按剑，剑鞘垂地。") + '</span></li>' +
+      '<li><b>' + (isEN() ? "Body" : "身") + '</b><span>' + (isEN() ? "Robe with wide sleeves versus armour and leg wraps." : "文臣宽袖长袍；武将着甲，有护肩、甲片与绑腿。") + '</span></li>' +
       '</ul>' +
-      '<p class="det-lead">' + L("墓道把「文」与「武」成对摆开，是把朝廷的秩序搬到了地下。", "Placing civil and military in pairs carried court order underground.") + '</p>' +
+      '<p class="det-lead">' + (isEN() ? "Civil and military set in pairs — court order carried underground." : "墓道把「文」与「武」成对摆开，是把朝廷的秩序搬到了地下。") + '</p>' +
       '<div class="det-acts">' +
-      '<button class="btn primary" type="button" id="detDone">' + L("完成探案", "Finish") + '</button>' +
-      '<button class="btn ghost" type="button" id="detAgain">' + L("再看一次", "Restart") + '</button>' +
+      '<button class="btn primary" type="button" id="detNext2">' + (isEN() ? "Next (random)" : "下一个（随机）") + '</button>' +
+      '<button class="btn ghost" type="button" id="detAgain2">' + (isEN() ? "Restart this one" : "重新开始这一尊") + '</button>' +
       '</div>';
-    $("#detDone").addEventListener("click", function () {
-      if (window.DQH_APP) DQH_APP.toast(L("探案完成：你用的是石像自己的证据", "Done — you used the figure's own evidence"));
-    });
-    $("#detAgain").addEventListener("click", reset);
+    $("#detNext2").addEventListener("click", next);
+    $("#detAgain2").addEventListener("click", restart);
   }
 
   function judge(pick, btn) {
-    if (pick === "wenchen") {
-      st.stage = 2;
-      render();
-      return;
-    }
+    if (pick === st.cur) { st.stage = 2; render(); return; }
     st.wrong++;
     btn.classList.add("bad");
     btn.disabled = true;
-    if (window.DQH_APP) DQH_APP.toast(L("再看一眼他的手和头", "Look again at the hands and the head"));
+    if (window.DQH_APP) DQH_APP.toast(isEN() ? "Look at the clues again" : "再看一眼刚才的线索");
     render();
   }
 
   function toCompare() {
     st.stage = 3;
-    st.compared = true;
+    showFigure();
     var svg = $("#detSvg");
-    if (svg) svg.setAttribute("viewBox", SVG_BOTH);
-    var g = $("#detGeneral");
-    if (g) g.style.display = "";
+    if (st.cur === "wenchen" || st.cur === "wujiang") {
+      if (svg) svg.setAttribute("viewBox", "96 118 306 376");
+      ["detWenchen", "detGeneral"].forEach(function (id) {
+        var g = document.getElementById(id);
+        if (g) g.style.display = "";
+      });
+    }
     var sp = $("#detSpots");
     if (sp) sp.style.display = "none";
     render();
   }
 
-  function reset() {
-    st = { stage: 0, found: [], wrong: 0, compared: false };
-    var svg = $("#detSvg");
-    if (svg) svg.setAttribute("viewBox", SVG_ONE);
-    var g = $("#detGeneral");
-    if (g) g.style.display = "none";
+  function restart() {
+    st = { cur: st.cur, stage: 0, found: [], wrong: 0 };
+    showFigure();
     var sp = $("#detSpots");
     if (sp) sp.style.display = "";
     $("#detClues").innerHTML = "";
     $("#detHint").textContent = "";
+    spots();
+    render();
+  }
+
+  function next() {
+    var pool = KEYS.filter(function (k) { return k !== st.cur; });
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    st = { cur: pick, stage: 0, found: [], wrong: 0 };
+    var sp = $("#detSpots");
+    if (sp) sp.style.display = "";
+    $("#detClues").innerHTML = "";
+    $("#detHint").textContent = "";
+    showFigure();
+    spots();
+    render();
+    if (window.DQH_APP) {
+      DQH_APP.toast(isEN() ? "Next: another stone" : "换一尊，再来一次");
+      var canvas = $("#detCanvas");
+      if (canvas && canvas.scrollIntoView) canvas.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
+
+  function startWith(id) {
+    if (!FIGURES[id]) return;
+    st = { cur: id, stage: 0, found: [], wrong: 0 };
+    var sp = $("#detSpots");
+    if (sp) sp.style.display = "";
+    $("#detClues").innerHTML = "";
+    $("#detHint").textContent = "";
+    showFigure();
     spots();
     render();
   }
@@ -6011,21 +6185,46 @@ window.DQH_DATA = (function () {
     var STONE = (window.DQH_DATA && DQH_DATA.STONE) || window.STONE;
     if (!box || !STONE || !STONE.figures) return;
     box.innerHTML = STONE.figures.map(function (f, i) {
-      return '<article class="da-card"><div class="da-no">0' + (i + 1) + '</div>' +
+      return '<button type="button" class="da-card" data-fig="' + f.id + '">' +
+        '<div class="da-no">0' + (i + 1) + '</div>' +
         '<h3>' + esc(f.name) + '</h3><span>' + esc(f.tag) + '</span>' +
-        '<p>' + esc(f.short) + '</p></article>';
+        '<p>' + esc(f.short) + '</p></button>';
     }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll(".da-card"), function (b) {
+      b.addEventListener("click", function () {
+        startWith(b.dataset.fig);
+        var canvas = $("#detCanvas");
+        if (canvas && canvas.scrollIntoView) canvas.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
+    });
   }
 
   function init() {
     if (!$("#detWrap")) return;
+    st.cur = KEYS[Math.floor(Math.random() * KEYS.length)];
+    showFigure();
     spots();
     render();
     renderArchive();
     document.addEventListener("dqh:lang", function () { spots(); render(); });
   }
 
-  window.DQH_DET = { reset: reset, go: function () { if (window.DQH_APP) DQH_APP.go("stone"); } };
+  window.DQH_DET = {
+    restart: restart,
+    next: next,
+    startWith: startWith,
+    /** 进入页面时：若还没动过，就随机换一尊 */
+    enter: function () {
+      if (st.stage === 0 && st.found.length === 0) {
+        st.cur = KEYS[Math.floor(Math.random() * KEYS.length)];
+        showFigure();
+        spots();
+        render();
+      }
+    },
+    go: function () { if (window.DQH_APP) DQH_APP.go("stone"); }
+  };
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
