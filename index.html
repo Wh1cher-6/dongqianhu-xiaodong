@@ -4725,43 +4725,104 @@ window.DQH_DATA = (function () {
       return '<button type="button" class="chip' + (c.id === state.cat ? " active" : "") + '" data-cat="' + c.id + '">' + label + '</button>';
     }).join("");
   }
+  function selectCategory(cat) {
+    state.cat = cat;
+    var layer = layerForCat(cat);
+    if (layer && !state.layers[layer]) {
+      state.layers[layer] = true;
+      saveLayers();
+      renderLayers();
+    }
+    applyFilters();
+    renderPoiList();
+    fitCat(cat);
+    if (cat !== "all") toast("已在地图显示「" + catLabel(cat) + "」，左侧列表同步切换");
+  }
   function buildChips() {
     $("#mapChips").innerHTML = chipHtml();
     $("#panelChips").innerHTML = chipHtml();
     $$(".chip[data-cat]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.cat = b.dataset.cat;
-        applyFilters();
-        fitCat(state.cat);
-        if (state.cat !== "all" && state.cat !== "attraction") toast("已显示" + CATS[state.cat].label + "点");
-      });
+      b.addEventListener("click", function () { selectCategory(b.dataset.cat); });
     });
   }
+  var SERVICE_CATS = { toilet: 1, parking: 1, bike: 1, visitor: 1, food: 1 };
+  function layerForCat(cat) {
+    if (cat === "attraction" || cat === "fun" || cat === "hotel") return cat;
+    if (SERVICE_CATS[cat]) return "services";
+    if (cat === "transport" || cat === "boat") return "transport";
+    return null;
+  }
+  function catLabel(cat) {
+    return (window.DQH_I18N && DQH_I18N.isEN()) ? DQH_I18N.catLabel(cat) : CATS[cat].label;
+  }
+  function groupHead(label, n) {
+    return '<div class="poi-group-head">' + label + '<span>' + n + "</span></div>";
+  }
+  function svcRow(s) {
+    var iconId = CATS[s.cat].icon || "i-svc-generic";
+    return '<button type="button" class="poi-row" data-svc="' + s.id + '">' +
+      '<span class="poi-thumb is-icon c-' + s.cat + '"><svg class="poi-ico"><use href="#' + iconId + '"/></svg></span>' +
+      '<span class="poi-info"><b>' + esc(s.name) + '</b><small>' + esc(s.desc) + " · " + esc(s.hours) + '</small>' +
+      '<span class="poi-meta"><em>' + distWord() + " " + fmtDist(distTo(s.wgs)) + '</em></span></span></button>';
+  }
+  function trRow(t) {
+    var iconId = t.type === "boat" ? "i-svc-boat" : "i-svc-transport";
+    return '<button type="button" class="poi-row" data-tr="' + t.id + '">' +
+      '<span class="poi-thumb is-icon c-transport"><svg class="poi-ico"><use href="#' + iconId + '"/></svg></span>' +
+      '<span class="poi-info"><b>' + esc(t.name) + '</b><small>' + esc(t.line || t.type) + '</small>' +
+      '<span class="poi-meta"><em>' + distWord() + " " + fmtDist(distTo(t.wgs)) + '</em></span></span></button>';
+  }
+  function poiRow(p) {
+    var num = p.cat === "attraction"
+      ? (POIS.filter(function (x) { return x.cat === "attraction"; }).indexOf(p) + 1)
+      : (p.icon || CATS[p.cat].short);
+    var ph = poiThumb(p);
+    return '<button type="button" class="poi-row" data-poi="' + p.id + '"><span class="poi-thumb' + (ph ? "" : " is-icon c-" + p.cat) + '">' +
+      (ph ? '<img src="' + ph + '" alt="" loading="lazy" decoding="async">'
+          : '<svg class="poi-ico"><use href="#' + (CATS[p.cat].icon || "i-svc-generic") + '"/></svg>') +
+      (p.cat === "attraction" ? '<i class="thumb-no">' + num + '</i>' : '') + '</span>' +
+      '<span class="poi-info"><b>' + esc(p.name) + '</b><small>' + esc(p.tag) + '</small>' +
+      '<span class="poi-meta"><em>' + distWord() + " " + fmtDist(distTo(p.wgs)) + '</em><span>' + esc(p.ticket) + '</span><span>' + esc(p.stay) + '</span></span></span></button>';
+  }
   function renderPoiList() {
-    var groups = [
-      { cat: "attraction", label: "人文古迹" },
-      { cat: "fun", label: "亲子玩乐" },
-      { cat: "hotel", label: "住宿" }
-    ];
-    $("#poiList").innerHTML = groups.map(function (g) {
-      var items = POIS.filter(function (p) { return p.cat === g.cat; });
-      if (!items.length) return "";
-      return '<div class="poi-group"><div class="poi-group-head">' + g.label + '<span>' + items.length + "</span></div>" +
-        items.map(function (p) {
-          var num = p.cat === "attraction"
-            ? (POIS.filter(function (x) { return x.cat === "attraction"; }).indexOf(p) + 1)
-            : (p.icon || CATS[p.cat].short);
-          var ph = poiThumb(p);
-          return '<button type="button" class="poi-row" data-poi="' + p.id + '"><span class="poi-thumb' + (ph ? "" : " is-icon c-" + p.cat) + '">' +
-            (ph ? '<img src="' + ph + '" alt="" loading="lazy" decoding="async">'
-                : '<svg class="poi-ico"><use href="#' + (CATS[p.cat].icon || "i-svc-generic") + '"/></svg>') +
-            (p.cat === "attraction" ? '<i class="thumb-no">' + num + '</i>' : '') + '</span>' +
-            '<span class="poi-info"><b>' + esc(p.name) + '</b><small>' + esc(p.tag) + '</small>' +
-            '<span class="poi-meta"><em>' + distWord() + " " + fmtDist(distTo(p.wgs)) + '</em><span>' + esc(p.ticket) + '</span><span>' + esc(p.stay) + '</span></span></span></button>';
-        }).join("") + "</div>";
-    }).join("");
+    var cat = state.cat;
+    var html = "";
+
+    if (SERVICE_CATS[cat]) {
+      var items = SERVICES.filter(function (x) { return x.cat === cat; })
+        .sort(function (a, b) { return distTo(a.wgs) - distTo(b.wgs); });
+      html = items.length
+        ? '<div class="poi-group">' + groupHead(catLabel(cat), items.length) + items.map(svcRow).join("") + "</div>"
+        : '<div class="poi-empty">这一类暂时没有服务点</div>';
+    } else if (cat === "transport" || cat === "boat") {
+      var ts = TRANSPORT_ALL.filter(function (t) { return cat === "boat" ? t.type === "boat" : true; })
+        .sort(function (a, b) { return distTo(a.wgs) - distTo(b.wgs); });
+      html = '<div class="poi-group">' + groupHead(cat === "boat" ? catLabel("boat") : catLabel("transport"), ts.length) +
+        ts.map(trRow).join("") + "</div>";
+    } else {
+      var groups = [
+        { cat: "attraction", label: (window.DQH_I18N && DQH_I18N.isEN()) ? "Heritage" : "人文古迹" },
+        { cat: "fun", label: catLabel("fun") },
+        { cat: "hotel", label: catLabel("hotel") }
+      ].filter(function (g) {
+        if (cat === "all") return !!state.layers[g.cat];
+        return g.cat === cat;
+      });
+      html = groups.map(function (g) {
+        var items = POIS.filter(function (p) { return p.cat === g.cat; });
+        if (!items.length) return "";
+        return '<div class="poi-group">' + groupHead(g.label, items.length) + items.map(poiRow).join("") + "</div>";
+      }).join("");
+      if (!html) {
+        html = '<div class="poi-empty">这一类没有点位。点上方图层按钮，勾选要看的类型。</div>';
+      }
+    }
+
+    $("#poiList").innerHTML = html;
     $$("#poiList .poi-row").forEach(function (row) {
       row.addEventListener("click", function () {
+        if (row.dataset.svc) { goMapToService(serviceById(row.dataset.svc)); return; }
+        if (row.dataset.tr) { goMapToTransport(transportById(row.dataset.tr)); return; }
         var p = poiById(row.dataset.poi);
         focusOn(p, 15);
         selectPoi(p.id);
@@ -4770,7 +4831,6 @@ window.DQH_DATA = (function () {
     });
   }
 
-  /* ---------- search ---------- */
   function searchAll(q) {
     q = (q || "").trim().toLowerCase();
     if (!q) return [];
@@ -5041,10 +5101,11 @@ window.DQH_DATA = (function () {
   }
   $("#cultureMapBtn").addEventListener("click", function () {
     go("map");
-    state.cat = "attraction";
-    applyFilters();
-    fitCat("attraction");
-    toast("已在地图筛出人文坐标");
+    state.layers.attraction = true;
+    saveLayers();
+    renderLayers();
+    selectCategory("attraction");
+    toast("已在地图显示 9 处人文古迹，左侧列表已切到人文");
   });
   $("#stoneEntry").addEventListener("click", function () { go("stone"); });
 
@@ -5792,7 +5853,7 @@ window.DQH_DATA = (function () {
         });
       });
       document.addEventListener("dqh:lang", function () {
-        buildChips(); renderPoiList(); renderServices();
+        buildChips(); renderLayers(); renderPoiList(); renderServices();
       });
     }
     var tourBtn = $("#tourBtn");
